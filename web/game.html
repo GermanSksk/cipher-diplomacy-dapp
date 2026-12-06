@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diplomacy Room – CipherDiplomacy</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="game.html">Play (Local Node)</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Diplomacy Room</h1>
+    <div id="status" class="status">Status: Paste a test Private Key from Anvil and the Contract Address to begin.</div>
+
+    <!-- 1. Wallet (Private Key) & Smart Contract -->
+    <section class="panel">
+      <h2>1. Local Account & Smart Contract</h2>
+
+      <label for="rpcUrl">Local Blockchain RPC URL:</label>
+      <input id="rpcUrl" value="http://127.0.0.1:8545">
+
+      <label for="privateKeyInput">Anvil Test Private Key (0x...):</label>
+      <input id="privateKeyInput" type="password" placeholder="Paste Private Key (0) or (1) from terminal">
+
+      <label for="contractAddress">Deployed DiplomacyVault Address:</label>
+      <input id="contractAddress" placeholder="0x...">
+
+      <button id="loadContractBtn">Connect & Load Game State</button>
+      <p id="accountInfo">Not connected</p>
+    </section>
+
+    <div class="grid">
+      <!-- 2. Player Registration & Tribute -->
+      <section class="panel">
+        <h2>2. Ruler Profile & Gifts</h2>
+        <p id="playerStatus">Profile: Not loaded</p>
+
+        <label for="nicknameInput">Register New Nickname:</label>
+        <input id="nicknameInput" placeholder="e.g. King Arthur">
+        <button id="registerBtn">Register Player</button>
+
+        <hr style="border-color: var(--border); margin: 18px 0;">
+        <p id="tributeInfo">Pending ETH Gifts / Tributes: 0 ETH</p>
+        <button id="withdrawBtn" class="secondary">Withdraw Received ETH</button>
+      </section>
+
+      <!-- 3. Send Encrypted Dispatch -->
+      <section class="panel">
+        <h2>3. Send Secret Dispatch</h2>
+
+        <label for="recipientSelect">Recipient Player:</label>
+        <select id="recipientSelect">
+          <option value="">-- Load contract first --</option>
+        </select>
+
+        <label for="messageType">Diplomatic Intent (Encrypted):</label>
+        <select id="messageType">
+          <option value="Romance">❤️ Romance (Love / Dynasty)</option>
+          <option value="Friendly">🤝 Friendly (Alliance / Trade)</option>
+          <option value="Hostile">⚔️ Hostile (War / Ultimatum)</option>
+        </select>
+
+        <label for="secretKeyInput">Shared Secret Password (Encryption Key):</label>
+        <input id="secretKeyInput" type="password" placeholder="Secret key agreed with recipient">
+
+        <label for="messageText">Secret Message:</label>
+        <textarea id="messageText" placeholder="Write your confidential message..."></textarea>
+
+        <label for="ethAmount">Optional Gift / Tribute (ETH):</label>
+        <input id="ethAmount" type="number" step="0.001" min="0" value="0">
+
+        <button id="sendDispatchBtn">Encrypt & Send Transaction</button>
+      </section>
+    </div>
+
+    <!-- 4. Public Negotiation Feed -->
+    <section class="panel">
+      <h2>4. Public Blockchain Negotiation Feed</h2>
+      <p>Everyone sees who talks to whom and any ETH sent, but the message type & text are encrypted.</p>
+      <button id="refreshFeedBtn" class="secondary">Refresh Feed</button>
+      <div id="feedContainer" style="margin-top: 15px;"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/game.js"></script>
+</body>
+</html>
